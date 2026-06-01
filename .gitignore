@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Generated captures, screenshots, logs, and temporary test artifacts
+outputs/
+
+# Generated GIS exchange files. Recreate with `npm run gis:export`.
+gis/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

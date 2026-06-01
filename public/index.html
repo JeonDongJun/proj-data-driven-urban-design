@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Namsan View Pipeline</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="vmap" aria-label="VWorld 3D map"></div>
+      <section id="status" aria-live="polite">
+        <strong id="status-title">Loading scenario</strong>
+        <span id="status-message">Preparing VWorld WebGL 3D map.</span>
+      </section>
+      <section id="hud" hidden>
+        <div>
+          <span>Project</span>
+          <strong id="hud-project"></strong>
+        </div>
+        <div>
+          <span>View</span>
+          <strong id="hud-view"></strong>
+        </div>
+      </section>
+    </main>
+    <script id="runtime-config" type="application/json">{"apiKey":"","domain":""}</script>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        let runtimeConfig = {};
+
+        try {
+          runtimeConfig = JSON.parse(
+            document.querySelector("#runtime-config")?.textContent || "{}"
+          );
+        } catch {
+          runtimeConfig = {};
+        }
+
+        const apiKey = params.get("apiKey") || runtimeConfig.apiKey || "";
+        const domain = params.get("domain") || runtimeConfig.domain || "";
+
+        window.__vworldApiKeyPresent = Boolean(apiKey);
+
+        if (!apiKey) {
+          return;
+        }
+
+        const src = new URL("https://map.vworld.kr/js/webglMapInit.js.do");
+        src.searchParams.set("version", "3.0");
+        src.searchParams.set("apiKey", apiKey);
+
+        if (domain) {
+          src.searchParams.set("domain", domain);
+        }
+
+        document.write(
+          `<script src="${src.toString().replaceAll('"', "&quot;")}"><\/script>`
+        );
+      })();
+    </script>
+    <script type="module" src="/viewer.js"></script>
+  </body>
+</html>

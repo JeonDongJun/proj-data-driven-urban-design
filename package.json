@@ -1,0 +1,25 @@
+{
+  "name": "namsan-view-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Eye-level VWorld/Cesium screenshot and LLM analysis pipeline for a proposed Namsan-area building.",
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "gis:export": "node scripts/export-gis.mjs",
+    "gis:import": "node scripts/import-gis.mjs",
+    "roads": "node scripts/generate-road-viewpoints.mjs",
+    "capture": "node scripts/capture.mjs",
+    "capture:roads": "node scripts/capture.mjs --roads-only",
+    "run:roads": "npm run roads && npm run capture:roads",
+    "analyze": "node scripts/analyze.mjs",
+    "pipeline": "npm run capture && npm run analyze",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "openai": "^6.39.1",
+    "playwright": "^1.60.0"
+  },
+  "devDependencies": {}
+}

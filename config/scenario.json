@@ -1,0 +1,93 @@
+{
+  "projectName": "Namsan feasibility visual scan",
+  "site": {
+    "name": "Sample site north of Namsan",
+    "center": {
+      "lon": 126.9877,
+      "lat": 37.55702
+    }
+  },
+  "proposedBuilding": {
+    "name": "Proposed massing A",
+    "heightMeters": 70,
+    "baseHeightMeters": 80,
+    "color": "#f05a28",
+    "opacity": 0.52,
+    "footprint": [
+      [126.98727, 37.5568],
+      [126.98808, 37.55685],
+      [126.98811, 37.55726],
+      [126.98732, 37.55721]
+    ]
+  },
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "vworldCameraHeightMeters": 80,
+    "pitchDegrees": -2,
+    "settleMs": 2500,
+    "roadViewpoints": {
+      "enabled": true,
+      "source": "overpass",
+      "outputPath": "config/road-viewpoints.generated.json",
+      "radiusMeters": 450,
+      "sampleSpacingMeters": 35,
+      "minDistanceMeters": 35,
+      "maxDistanceMeters": 520,
+      "preferredDistanceMeters": 220,
+      "maxViewpoints": 12,
+      "cameraHeightMeters": 120,
+      "pitchDegrees": -4,
+      "includeHighwayTypes": [
+        "footway",
+        "pedestrian",
+        "steps",
+        "path",
+        "living_street",
+        "residential",
+        "service",
+        "unclassified",
+        "tertiary",
+        "secondary",
+        "primary"
+      ]
+    },
+    "ring": {
+      "enabled": true,
+      "count": 12,
+      "radiusMeters": 220,
+      "labelPrefix": "ring"
+    },
+    "viewpoints": [
+      {
+        "id": "namsan_north_pedestrian",
+        "lon": 126.98694,
+        "lat": 37.55876,
+        "headingDegrees": 160,
+        "pitchDegrees": -1,
+        "note": "Manual viewpoint from the north edge approach."
+      },
+      {
+        "id": "toward_namsan_slope",
+        "lon": 126.98934,
+        "lat": 37.55556,
+        "headingDegrees": 315,
+        "pitchDegrees": -4,
+        "note": "Manual viewpoint looking back across the proposed massing."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "criteria": [
+      "Namsan skyline and ridgeline obstruction",
+      "Harmony with nearby building scale and facade rhythm",
+      "Pedestrian eye-level visual pressure",
+      "Landscape and cultural-view sensitivity",
+      "Feasibility risks and design mitigations"
+    ]
+  }
+}
