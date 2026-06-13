@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { projectRoot, readJson } from "./config.mjs";
 import { bearingBetween } from "./geo.mjs";
+import { proposedBuildings } from "./proposal.mjs";
 import { loadGeneratedRoadViewpoints } from "./road-viewpoints.mjs";
 
 export function featureCollection(features) {
@@ -41,23 +42,104 @@ export function polygonFeature(points, properties) {
   };
 }
 
+export function lineFeature(points, properties) {
+  return {
+    type: "Feature",
+    properties,
+    geometry: {
+      type: "LineString",
+      coordinates: points.map(([lon, lat]) => [lon, lat])
+    }
+  };
+}
+
 export function scenarioToGisFeatures(scenario, options = {}) {
   const features = [
     pointFeature(scenario.site.center, {
       layer: "site",
       role: "site_center",
       name: scenario.site.name || "site"
-    }),
-    polygonFeature(scenario.proposedBuilding.footprint, {
-      layer: "proposal",
-      role: "proposed_building",
-      name: scenario.proposedBuilding.name || "proposed_building",
-      height_m: scenario.proposedBuilding.heightMeters,
-      base_h_m: scenario.proposedBuilding.baseHeightMeters,
-      color: scenario.proposedBuilding.color,
-      opacity: scenario.proposedBuilding.opacity
     })
   ];
+
+  for (const [index, building] of proposedBuildings(scenario).entries()) {
+    features.push(
+      polygonFeature(building.footprint, {
+        layer: "proposal",
+        role: "proposed_building",
+        sequence: index + 1,
+        name: building.name || `proposed_building_${index + 1}`,
+        height_m: building.heightMeters,
+        base_h_m: building.baseHeightMeters,
+        color: building.color,
+        opacity: building.opacity
+      })
+    );
+  }
+
+  if (Array.isArray(scenario.siteBoundary?.footprint)) {
+    features.push(
+      polygonFeature(scenario.siteBoundary.footprint, {
+        layer: "site",
+        role: "site_boundary",
+        name: scenario.siteBoundary.name || "site_boundary",
+        color: scenario.siteBoundary.color,
+        opacity: scenario.siteBoundary.opacity,
+        outline_color: scenario.siteBoundary.outlineColor
+      })
+    );
+  }
+
+  for (const [index, corridor] of (scenario.viewCorridors || []).entries()) {
+    if (!Array.isArray(corridor.footprint)) {
+      continue;
+    }
+
+    features.push(
+      polygonFeature(corridor.footprint, {
+        layer: "view_corridor",
+        role: "view_corridor",
+        sequence: index + 1,
+        name: corridor.name || `view_corridor_${index + 1}`,
+        color: corridor.color,
+        opacity: corridor.opacity,
+        outline_color: corridor.outlineColor
+      })
+    );
+  }
+
+  for (const [index, axis] of (scenario.viewAxes || []).entries()) {
+    if (!Array.isArray(axis.coordinates) || axis.coordinates.length < 2) {
+      continue;
+    }
+
+    features.push(
+      lineFeature(axis.coordinates, {
+        layer: "view_axis",
+        role: "view_axis",
+        sequence: index + 1,
+        name: axis.name || `view_axis_${index + 1}`,
+        color: axis.color || "#dc2626"
+      })
+    );
+  }
+
+  for (const [index, point] of (scenario.referencePoints || []).entries()) {
+    if (!Number.isFinite(point.lon) || !Number.isFinite(point.lat)) {
+      continue;
+    }
+
+    features.push(
+      pointFeature(point, {
+        layer: "reference",
+        role: point.role || "reference_point",
+        sequence: index + 1,
+        id: point.id || `reference_${index + 1}`,
+        name: point.name || point.id || `reference_${index + 1}`,
+        color: point.color || null
+      })
+    );
+  }
 
   for (const [index, viewpoint] of (scenario.capture?.viewpoints || []).entries()) {
     features.push(viewpointToFeature(viewpoint, {
@@ -124,9 +206,10 @@ export function importScenarioFromGeoJson(scenario, geojson) {
   const centerFeature =
     findFeature(features, "site_center") ||
     features.find((feature) => feature.geometry?.type === "Point" && feature.properties?.layer === "site");
-  const buildingFeature =
-    findFeature(features, "proposed_building") ||
-    features.find((feature) => feature.geometry?.type === "Polygon");
+  const buildingFeatures = features
+    .filter((feature) => feature.geometry?.type === "Polygon")
+    .filter((feature) => !feature.properties?.role || feature.properties.role === "proposed_building")
+    .sort((a, b) => Number(a.properties?.sequence || 0) - Number(b.properties?.sequence || 0));
   const manualViewpoints = features.filter(
     (feature) =>
       feature.geometry?.type === "Point" &&
@@ -141,18 +224,31 @@ export function importScenarioFromGeoJson(scenario, geojson) {
     }
   }
 
-  if (buildingFeature) {
-    const ring = buildingFeature.geometry.coordinates?.[0] || [];
-    nextScenario.proposedBuilding.footprint = openRing(ring);
-    assignNumberProperty(nextScenario.proposedBuilding, "heightMeters", buildingFeature.properties?.height_m);
-    assignNumberProperty(nextScenario.proposedBuilding, "baseHeightMeters", buildingFeature.properties?.base_h_m);
-    if (buildingFeature.properties?.name) {
-      nextScenario.proposedBuilding.name = buildingFeature.properties.name;
-    }
-    if (buildingFeature.properties?.color) {
-      nextScenario.proposedBuilding.color = buildingFeature.properties.color;
-    }
-    assignNumberProperty(nextScenario.proposedBuilding, "opacity", buildingFeature.properties?.opacity);
+  if (buildingFeatures.length) {
+    const importedBuildings = buildingFeatures.map((buildingFeature, index) => {
+      const building = structuredClone(
+        nextScenario.proposedBuildings?.[index] ||
+          nextScenario.proposedBuilding || {
+            name: `proposed_building_${index + 1}`,
+            heightMeters: 40
+          }
+      );
+      const ring = buildingFeature.geometry.coordinates?.[0] || [];
+      building.footprint = openRing(ring);
+      assignNumberProperty(building, "heightMeters", buildingFeature.properties?.height_m);
+      assignNumberProperty(building, "baseHeightMeters", buildingFeature.properties?.base_h_m);
+      if (buildingFeature.properties?.name) {
+        building.name = buildingFeature.properties.name;
+      }
+      if (buildingFeature.properties?.color) {
+        building.color = buildingFeature.properties.color;
+      }
+      assignNumberProperty(building, "opacity", buildingFeature.properties?.opacity);
+      return building;
+    });
+
+    nextScenario.proposedBuildings = importedBuildings;
+    nextScenario.proposedBuilding = importedBuildings[0];
   }
 
   if (manualViewpoints.length) {
@@ -194,6 +290,8 @@ function viewpointToFeature(viewpoint, properties) {
     heading: viewpoint.headingDegrees,
     pitch: viewpoint.pitchDegrees,
     camera_h_m: viewpoint.vworldCameraHeightMeters ?? viewpoint.cameraHeightMeters ?? null,
+    metric: viewpoint.metric || null,
+    metric_label: viewpoint.metricLabel || viewpoint.label || null,
     note: viewpoint.note || null,
     source: viewpoint.source || null,
     source_id: viewpoint.sourceWayId || null

@@ -3,23 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Eye-level VWorld/Cesium screenshot and LLM analysis pipeline for a proposed Namsan-area building.",
+  "description": "Eye-level VWorld/Cesium and Street View analysis pipeline for urban redevelopment feasibility studies.",
   "scripts": {
+    "server": "node scripts/server.mjs",
     "preview": "node scripts/preview.mjs",
     "gis:export": "node scripts/export-gis.mjs",
     "gis:import": "node scripts/import-gis.mjs",
     "roads": "node scripts/generate-road-viewpoints.mjs",
     "capture": "node scripts/capture.mjs",
     "capture:roads": "node scripts/capture.mjs --roads-only",
+    "capture:roads:baseline": "node scripts/capture.mjs --roads-only --baseline",
+    "streetview": "node scripts/capture-streetview.mjs",
+    "streetview:one": "node scripts/capture-streetview.mjs --one",
+    "streetview:metadata": "node scripts/capture-streetview.mjs --metadata-only",
+    "streetview:analyze": "node scripts/analyze-streetview.mjs",
     "run:roads": "npm run roads && npm run capture:roads",
+    "run:roads:baseline": "npm run roads && npm run capture:roads:baseline",
     "analyze": "node scripts/analyze.mjs",
+    "compare": "node scripts/compare-alternatives.mjs",
+    "slides": "node scripts/create-presentation.mjs",
     "pipeline": "npm run capture && npm run analyze",
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
-    "openai": "^6.39.1",
-    "playwright": "^1.60.0"
-  },
-  "devDependencies": {}
+    "jpeg-js": "^0.4.4",
+    "playwright": "^1.60.0",
+    "pngjs": "^7.0.0",
+    "pptxgenjs": "^4.0.1"
+  }
 }

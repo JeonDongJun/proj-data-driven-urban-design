@@ -12,6 +12,7 @@ import {
   writeJson
 } from "./lib/config.mjs";
 import { buildViewpoints } from "./lib/geo.mjs";
+import { proposedBuildings } from "./lib/proposal.mjs";
 import { loadGeneratedRoadViewpoints, roadSettings } from "./lib/road-viewpoints.mjs";
 import { startStaticServer } from "./lib/static-server.mjs";
 
@@ -26,13 +27,17 @@ if (!vworldApiKey) {
 
 const { scenario, scenarioPath } = loadScenario();
 const roadsOnly = process.argv.includes("--roads-only");
+const limit = readNumberArg("limit");
+const captureBaseline =
+  process.argv.includes("--baseline") || process.env.CAPTURE_BASELINE === "true";
 const roadViewpoints = loadGeneratedRoadViewpoints(scenario, projectRoot());
 const roadConfig = roadSettings(scenario);
-const viewpoints = buildViewpoints(scenario, {
+const allViewpoints = buildViewpoints(scenario, {
   extraViewpoints: roadViewpoints,
   includeManual: !roadsOnly,
   includeRing: !roadsOnly
 });
+const viewpoints = limit ? allViewpoints.slice(0, limit) : allViewpoints;
 
 if (!viewpoints.length) {
   const roadsHint = roadsOnly
@@ -85,8 +90,10 @@ const manifest = {
   projectName: scenario.projectName,
   site: scenario.site,
   proposedBuilding: scenario.proposedBuilding,
+  proposedBuildings: proposedBuildings(scenario),
   viewport: scenario.capture?.viewport,
   roadsOnly,
+  captureBaseline,
   roadViewpointsPath: roadConfig.outputPath,
   images: []
 };
@@ -110,10 +117,28 @@ try {
 
   for (const [index, viewpoint] of viewpoints.entries()) {
     console.log(`Capturing ${index + 1}/${viewpoints.length}: ${viewpoint.id}`);
-    const cameraState = await page.evaluate((vp) => window.__captureViewpoint(vp), viewpoint);
+    let baselineImagePath = null;
+    let cameraState = null;
+
+    if (captureBaseline) {
+      await page.evaluate(() => window.__setProposalVisible(false));
+      cameraState = await page.evaluate((vp) => window.__captureViewpoint(vp), viewpoint);
+      const baselineName = `${String(index + 1).padStart(2, "0")}_${safeFileName(
+        viewpoint.id
+      )}_baseline.png`;
+      baselineImagePath = path.join(imageDir, baselineName);
+      await page.screenshot({ path: baselineImagePath, fullPage: false });
+
+      await page.evaluate(() => window.__setProposalVisible(true));
+      await page.waitForTimeout(scenario.capture?.visibilitySettleMs ?? 1200);
+    } else {
+      await page.evaluate(() => window.__setProposalVisible(true));
+      cameraState = await page.evaluate((vp) => window.__captureViewpoint(vp), viewpoint);
+    }
+
     const imageName = `${String(index + 1).padStart(2, "0")}_${safeFileName(
       viewpoint.id
-    )}.png`;
+    )}${captureBaseline ? "_proposal" : ""}.png`;
     const imagePath = path.join(imageDir, imageName);
     await page.screenshot({ path: imagePath, fullPage: false });
 
@@ -124,6 +149,9 @@ try {
       generated: Boolean(viewpoint.generated),
       viewpoint,
       cameraState,
+      baselineImagePath: baselineImagePath
+        ? path.relative(runDir, baselineImagePath).replaceAll("\\", "/")
+        : null,
       imagePath: path.relative(runDir, imagePath).replaceAll("\\", "/")
     });
   }
@@ -150,4 +178,16 @@ function maskSecret(value, secret) {
   }
 
   return value.split(secret).join("[VWORLD_API_KEY]");
+}
+
+function readNumberArg(name) {
+  const prefix = `--${name}=`;
+  const inline = process.argv.find((arg) => arg.startsWith(prefix));
+  const rawValue = inline
+    ? inline.slice(prefix.length)
+    : process.argv.includes(`--${name}`)
+      ? process.argv[process.argv.indexOf(`--${name}`) + 1]
+      : null;
+  const value = Number(rawValue);
+  return Number.isInteger(value) && value > 0 ? value : null;
 }

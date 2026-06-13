@@ -1,25 +1,86 @@
 {
-  "projectName": "Namsan feasibility visual scan",
+  "projectName": "Ambassador Seoul Pullman Namsan visual feasibility scan",
   "site": {
-    "name": "Sample site north of Namsan",
+    "name": "Ambassador Seoul Pullman sample site",
     "center": {
-      "lon": 126.9877,
-      "lat": 37.55702
+      "lon": 127.0024757,
+      "lat": 37.5600891
     }
   },
+  "proposalLabel": {
+    "enabled": false
+  },
   "proposedBuilding": {
-    "name": "Proposed massing A",
+    "name": "Legacy single massing envelope",
     "heightMeters": 70,
     "baseHeightMeters": 80,
-    "color": "#f05a28",
-    "opacity": 0.52,
+    "color": "#d8dadd",
+    "opacity": 0.9,
     "footprint": [
-      [126.98727, 37.5568],
-      [126.98808, 37.55685],
-      [126.98811, 37.55726],
-      [126.98732, 37.55721]
+      [127.0021, 37.55986],
+      [127.00282, 37.5599],
+      [127.00278, 37.56034],
+      [127.00208, 37.5603]
     ]
   },
+  "proposedBuildings": [
+    {
+      "name": "Shared podium",
+      "heightMeters": 18,
+      "baseHeightMeters": 80,
+      "color": "#e6e2dc",
+      "opacity": 0.96,
+      "outlineColor": "#9da4ad",
+      "footprint": [
+        [127.00208, 37.55984],
+        [127.00284, 37.55988],
+        [127.0028, 37.56034],
+        [127.00206, 37.5603]
+      ]
+    },
+    {
+      "name": "North residential tower",
+      "heightMeters": 64,
+      "baseHeightMeters": 98,
+      "color": "#f2f2ef",
+      "opacity": 0.94,
+      "outlineColor": "#b6bcc4",
+      "footprint": [
+        [127.00219, 37.56008],
+        [127.00244, 37.56009],
+        [127.00243, 37.56029],
+        [127.00218, 37.56028]
+      ]
+    },
+    {
+      "name": "East residential tower",
+      "heightMeters": 54,
+      "baseHeightMeters": 98,
+      "color": "#d7dbe0",
+      "opacity": 0.94,
+      "outlineColor": "#939aa3",
+      "footprint": [
+        [127.00253, 37.56006],
+        [127.00274, 37.56007],
+        [127.00273, 37.56025],
+        [127.00252, 37.56024]
+      ]
+    },
+    {
+      "name": "South hotel wing",
+      "heightMeters": 38,
+      "baseHeightMeters": 98,
+      "color": "#c8cdd3",
+      "opacity": 0.94,
+      "outlineColor": "#8d949c",
+      "footprint": [
+        [127.00222, 37.5599],
+        [127.00272, 37.55993],
+        [127.0027, 37.56003],
+        [127.00221, 37.56001]
+      ]
+    }
+  ],
   "capture": {
     "viewport": {
       "width": 1440,
@@ -33,14 +94,14 @@
       "enabled": true,
       "source": "overpass",
       "outputPath": "config/road-viewpoints.generated.json",
-      "radiusMeters": 450,
-      "sampleSpacingMeters": 35,
-      "minDistanceMeters": 35,
-      "maxDistanceMeters": 520,
-      "preferredDistanceMeters": 220,
+      "radiusMeters": 850,
+      "sampleSpacingMeters": 45,
+      "minDistanceMeters": 180,
+      "maxDistanceMeters": 850,
+      "preferredDistanceMeters": 420,
       "maxViewpoints": 12,
-      "cameraHeightMeters": 120,
-      "pitchDegrees": -4,
+      "cameraHeightMeters": 180,
+      "pitchDegrees": -7,
       "includeHighwayTypes": [
         "footway",
         "pedestrian",
@@ -63,20 +124,20 @@
     },
     "viewpoints": [
       {
-        "id": "namsan_north_pedestrian",
-        "lon": 126.98694,
-        "lat": 37.55876,
-        "headingDegrees": 160,
-        "pitchDegrees": -1,
-        "note": "Manual viewpoint from the north edge approach."
+        "id": "dongho_ro_north",
+        "lon": 127.00252,
+        "lat": 37.5622,
+        "headingDegrees": 181,
+        "pitchDegrees": -4,
+        "note": "Manual viewpoint north of the site along Dongho-ro approach."
       },
       {
-        "id": "toward_namsan_slope",
-        "lon": 126.98934,
-        "lat": 37.55556,
-        "headingDegrees": 315,
+        "id": "dongho_ro_24gil_east",
+        "lon": 127.00504,
+        "lat": 37.56013,
+        "headingDegrees": 269,
         "pitchDegrees": -4,
-        "note": "Manual viewpoint looking back across the proposed massing."
+        "note": "Manual viewpoint east of the site near Dongho-ro 24-gil."
       }
     ]
   },
@@ -84,6 +145,11 @@
     "language": "ko",
     "criteria": [
       "Namsan skyline and ridgeline obstruction",
+      "SVF Sky View Factor",
+      "MVR Mountain Visibility Ratio",
+      "SDI Skyline Disruption Index",
+      "D/H Ratio pedestrian pressure",
+      "Skyline Rhythm",
       "Harmony with nearby building scale and facade rhythm",
       "Pedestrian eye-level visual pressure",
       "Landscape and cultural-view sensitivity",

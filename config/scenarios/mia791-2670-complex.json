@@ -1,0 +1,580 @@
+{
+  "projectName": "Mia-dong 791-2882 2670-household complex massing",
+  "site": {
+    "name": "Mia-dong 791-2882 redevelopment approximate site",
+    "center": {
+      "lon": 127.0134605,
+      "lat": 37.6219447
+    }
+  },
+  "planning": {
+    "case": "Gangbuk-gu Mia-dong 791-2882 housing redevelopment",
+    "targetHouseholds": 2670,
+    "officialAreaSqm": 132188,
+    "officialPlanningLogic": [
+      "Former height control: 28m / 9 stories",
+      "Approved planning frame: average 45m / 15 stories",
+      "Bukhansan-side massing: 10-15 stories",
+      "Station-side massing: up to 25 stories",
+      "Two view corridors toward Bukhansan",
+      "Terrain-adaptive housing over an approximate 57m grade difference"
+    ],
+    "simulationAssumptions": [
+      "This is an approximate classroom massing model, not an official design drawing.",
+      "Households are allocated by floors and unitsPerFloor to match 2670 units.",
+      "Building base heights are approximated to express the northward terrain rise.",
+      "View corridors are drawn as schematic visual gaps for testing the planning logic."
+    ]
+  },
+  "proposalLabel": {
+    "enabled": false,
+    "text": "Mia 791-2882 / 2670 households"
+  },
+  "siteBoundary": {
+    "name": "Approximate red target redevelopment boundary",
+    "color": "#ef4444",
+    "opacity": 0.18,
+    "outlineColor": "#dc2626",
+    "heightMeters": 1,
+    "baseHeightMeters": 136,
+    "footprint": [
+      [127.00972, 37.6199],
+      [127.01735, 37.6199],
+      [127.01755, 37.62335],
+      [127.0162, 37.62395],
+      [127.0104, 37.62405],
+      [127.00945, 37.62285]
+    ]
+  },
+  "viewCorridors": [
+    {
+      "name": "Samyang Sageori to Bukhansan view fan",
+      "color": "#facc15",
+      "opacity": 0.22,
+      "outlineColor": "#ca8a04",
+      "heightMeters": 2,
+      "baseHeightMeters": 136,
+      "footprint": [
+        [127.0206771, 37.6216554],
+        [127.0203369, 37.6210266],
+        [127.0048, 37.6216],
+        [127.0045, 37.6248]
+      ]
+    },
+    {
+      "name": "Primary sightline through target site",
+      "color": "#38bdf8",
+      "opacity": 0.32,
+      "outlineColor": "#0369a1",
+      "heightMeters": 2,
+      "baseHeightMeters": 136,
+      "footprint": [
+        [127.0204119, 37.6209438],
+        [127.0206021, 37.6217382],
+        [127.0048951, 37.6240972],
+        [127.0047049, 37.6233028]
+      ]
+    }
+  ],
+  "viewAxes": [
+    {
+      "name": "Samyang Sageori - target site - Bukhansan sightline",
+      "color": "#dc2626",
+      "coordinates": [
+        [127.020507, 37.621341],
+        [127.0134605, 37.6219447],
+        [127.0048, 37.6237]
+      ]
+    }
+  ],
+  "referencePoints": [
+    {
+      "id": "samyang_sageori_viewpoint",
+      "name": "Samyang Sageori viewpoint",
+      "role": "reference_viewpoint",
+      "lon": 127.020507,
+      "lat": 37.621341
+    },
+    {
+      "id": "bukhansan_direction_target",
+      "name": "Bukhansan direction target",
+      "role": "mountain_target",
+      "lon": 127.0048,
+      "lat": 37.6237
+    }
+  ],
+  "proposedBuildings": [
+    {
+      "name": "MIA-N01 north lowrise slab",
+      "role": "mountain-side low-rise",
+      "floors": 10,
+      "households": 60,
+      "unitsPerFloor": 6,
+      "heightMeters": 30,
+      "baseHeightMeters": 131,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0100879, 37.6238371],
+        [127.0109639, 37.6239346],
+        [127.0109355, 37.6240947],
+        [127.0100595, 37.6239972]
+      ]
+    },
+    {
+      "name": "MIA-N02 north lowrise slab",
+      "role": "mountain-side low-rise",
+      "floors": 12,
+      "households": 84,
+      "unitsPerFloor": 7,
+      "heightMeters": 36,
+      "baseHeightMeters": 132,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0112535, 37.6239306],
+        [127.0121765, 37.6240204],
+        [127.0121517, 37.6241809],
+        [127.0112286, 37.6240911]
+      ]
+    },
+    {
+      "name": "MIA-N03 north midrise slab",
+      "role": "mountain-side low-rise",
+      "floors": 12,
+      "households": 84,
+      "unitsPerFloor": 7,
+      "heightMeters": 36,
+      "baseHeightMeters": 133,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0132709, 37.6240408],
+        [127.0141958, 37.6239638],
+        [127.0142172, 37.6241246],
+        [127.0132923, 37.6242016]
+      ]
+    },
+    {
+      "name": "MIA-N04 north midrise slab",
+      "role": "mountain-side mid-rise",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 131,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0146191, 37.6239114],
+        [127.0155625, 37.6238064],
+        [127.0155909, 37.6239665],
+        [127.0146475, 37.6240715]
+      ]
+    },
+    {
+      "name": "MIA-N05 northeast midrise slab",
+      "role": "mountain-side mid-rise",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 126,
+      "color": "#d9dde2",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0158769, 37.6235011],
+        [127.0167928, 37.6233732],
+        [127.0168282, 37.6235324],
+        [127.0159124, 37.6236603]
+      ]
+    },
+    {
+      "name": "MIA-N06 west terrace slab",
+      "role": "terrain-adaptive terrace",
+      "floors": 10,
+      "households": 50,
+      "unitsPerFloor": 5,
+      "heightMeters": 30,
+      "baseHeightMeters": 120,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0101997, 37.6228573],
+        [127.010992, 37.6230137],
+        [127.0109371, 37.6231881],
+        [127.0101448, 37.6230316]
+      ]
+    },
+    {
+      "name": "MIA-N07 inner terrace slab",
+      "role": "terrain-adaptive terrace",
+      "floors": 13,
+      "households": 52,
+      "unitsPerFloor": 4,
+      "heightMeters": 39,
+      "baseHeightMeters": 123,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0126779, 37.6232562],
+        [127.0134492, 37.6232562],
+        [127.0134492, 37.6234179],
+        [127.0126779, 37.6234179]
+      ]
+    },
+    {
+      "name": "MIA-C01 central slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 111,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0101221, 37.6222176],
+        [127.0110431, 37.6223201],
+        [127.0110147, 37.6224803],
+        [127.0100937, 37.6223777]
+      ]
+    },
+    {
+      "name": "MIA-C02 central slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 113,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0113616, 37.6223261],
+        [127.0122881, 37.6223903],
+        [127.0122703, 37.6225514],
+        [127.0113439, 37.6224872]
+      ]
+    },
+    {
+      "name": "MIA-C03 central slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 113,
+      "color": "#d9dde2",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0130451, 37.6224173],
+        [127.0139715, 37.6223531],
+        [127.0139893, 37.6225142],
+        [127.0130629, 37.6225784]
+      ]
+    },
+    {
+      "name": "MIA-C04 central slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 113,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0147445, 37.6224034],
+        [127.0156675, 37.6223136],
+        [127.0156924, 37.6224741],
+        [127.0147693, 37.6225639]
+      ]
+    },
+    {
+      "name": "MIA-C05 central south slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 101,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0106297, 37.6213884],
+        [127.0115528, 37.6214782],
+        [127.0115279, 37.6216386],
+        [127.0106048, 37.6215489]
+      ]
+    },
+    {
+      "name": "MIA-C06 central south slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 101,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0122643, 37.6213955],
+        [127.013193, 37.6214341],
+        [127.0131823, 37.6215956],
+        [127.0122536, 37.621557]
+      ]
+    },
+    {
+      "name": "MIA-C07 central south slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 101,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0139535, 37.6214406],
+        [127.0148813, 37.6213892],
+        [127.0148955, 37.6215505],
+        [127.0139678, 37.6216019]
+      ]
+    },
+    {
+      "name": "MIA-C08 east central slab",
+      "role": "average 15-story core",
+      "floors": 15,
+      "households": 120,
+      "unitsPerFloor": 8,
+      "heightMeters": 45,
+      "baseHeightMeters": 103,
+      "color": "#d9dde2",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0156511, 37.6216015],
+        [127.016572, 37.621499],
+        [127.0166004, 37.6216591],
+        [127.0156795, 37.6217616]
+      ]
+    },
+    {
+      "name": "MIA-S01 south mid-high slab",
+      "role": "station-side high-density",
+      "floors": 20,
+      "households": 160,
+      "unitsPerFloor": 8,
+      "heightMeters": 60,
+      "baseHeightMeters": 88,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0102131, 37.6203287],
+        [127.011179, 37.6204362],
+        [127.0111506, 37.6205963],
+        [127.0101847, 37.6204888]
+      ]
+    },
+    {
+      "name": "MIA-S02 south mid-high slab",
+      "role": "station-side high-density",
+      "floors": 20,
+      "households": 160,
+      "unitsPerFloor": 8,
+      "heightMeters": 60,
+      "baseHeightMeters": 88,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0115659, 37.6203034],
+        [127.0125375, 37.6203707],
+        [127.0125197, 37.6205318],
+        [127.0115481, 37.6204644]
+      ]
+    },
+    {
+      "name": "MIA-S03 south high slab",
+      "role": "station-side 25-story",
+      "floors": 25,
+      "households": 200,
+      "unitsPerFloor": 8,
+      "heightMeters": 75,
+      "baseHeightMeters": 87,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0133412, 37.6202933],
+        [127.0143595, 37.6202369],
+        [127.0143737, 37.6203982],
+        [127.0133554, 37.6204546]
+      ]
+    },
+    {
+      "name": "MIA-S04 south high slab",
+      "role": "station-side 25-story",
+      "floors": 25,
+      "households": 200,
+      "unitsPerFloor": 8,
+      "heightMeters": 75,
+      "baseHeightMeters": 86,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.014869, 37.620259],
+        [127.0158798, 37.6201465],
+        [127.0159082, 37.6203066],
+        [127.0148974, 37.6204191]
+      ]
+    },
+    {
+      "name": "MIA-E01 east high slab",
+      "role": "station-side 25-story",
+      "floors": 25,
+      "households": 200,
+      "unitsPerFloor": 8,
+      "heightMeters": 75,
+      "baseHeightMeters": 96,
+      "color": "#d9dde2",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0162969, 37.6210944],
+        [127.0172731, 37.62093],
+        [127.0173156, 37.6210882],
+        [127.0163393, 37.6212526]
+      ]
+    },
+    {
+      "name": "MIA-E02 east high slab",
+      "role": "station-side high-density",
+      "floors": 22,
+      "households": 220,
+      "unitsPerFloor": 10,
+      "heightMeters": 66,
+      "baseHeightMeters": 109,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [127.0162518, 37.6221742],
+        [127.0172502, 37.6220062],
+        [127.0172927, 37.6221643],
+        [127.0162942, 37.6223324]
+      ]
+    }
+  ],
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "defaultGroundHeightMeters": 95,
+    "vworldCameraHeightMeters": 170,
+    "pitchDegrees": -7,
+    "depthTestAgainstTerrain": false,
+    "settleMs": 2800,
+    "roadViewpoints": {
+      "enabled": true,
+      "source": "overpass",
+      "outputPath": "config/scenarios/mia791-2670-road-viewpoints.generated.json",
+      "radiusMeters": 900,
+      "sampleSpacingMeters": 45,
+      "minDistanceMeters": 120,
+      "maxDistanceMeters": 850,
+      "preferredDistanceMeters": 360,
+      "maxViewpoints": 10,
+      "cameraHeightMeters": 175,
+      "pitchDegrees": -7,
+      "includeHighwayTypes": [
+        "footway",
+        "pedestrian",
+        "steps",
+        "path",
+        "living_street",
+        "residential",
+        "service",
+        "unclassified",
+        "tertiary",
+        "secondary",
+        "primary"
+      ]
+    },
+    "ring": {
+      "enabled": false,
+      "count": 0,
+      "radiusMeters": 260,
+      "labelPrefix": "mia2670_ring"
+    },
+    "viewpoints": [
+      {
+        "id": "samyang_sageori_to_bukhansan",
+        "lon": 127.020507,
+        "lat": 37.621341,
+        "headingDegrees": 280,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 185,
+        "note": "Primary Samyang Sageori viewpoint looking west-northwest across the target site toward Bukhansan."
+      },
+      {
+        "id": "samyang_ro_mid_to_bukhansan",
+        "lon": 127.01895,
+        "lat": 37.62155,
+        "headingDegrees": 282,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 178,
+        "note": "Slightly west of Samyang Sageori, checking whether the target mass blocks the Bukhansan backdrop."
+      },
+      {
+        "id": "samyang_south_approach_to_bukhansan",
+        "lon": 127.01955,
+        "lat": 37.62035,
+        "headingDegrees": 292,
+        "pitchDegrees": -8,
+        "vworldCameraHeightMeters": 185,
+        "note": "South of Samyang Sageori, oblique view across the red target area toward Bukhansan."
+      },
+      {
+        "id": "site_east_edge_to_bukhansan",
+        "lon": 127.0172,
+        "lat": 37.62225,
+        "headingDegrees": 286,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 170,
+        "note": "Near the east edge of the target site, checking the same Bukhansan sightline at closer range."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "criteria": [
+      "Bukhansan view corridor openness",
+      "Ridge obstruction risk",
+      "Mountain-side low-rise placement",
+      "Station-side high-density concentration",
+      "Terrain-conforming stepped massing",
+      "Massive frontage risk from pedestrian viewpoints",
+      "Comparison with former 28m / 9-story control and average 45m / 15-story plan"
+    ]
+  }
+}

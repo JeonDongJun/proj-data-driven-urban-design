@@ -1,0 +1,170 @@
+{
+  "projectName": "Namsan visible street-view feasibility scan",
+  "site": {
+    "name": "Namsan / N Seoul Tower visual target",
+    "center": {
+      "lon": 126.9882266,
+      "lat": 37.5511694
+    }
+  },
+  "proposalLabel": {
+    "enabled": false
+  },
+  "proposedBuilding": {
+    "name": "Street View validation placeholder",
+    "heightMeters": 45,
+    "color": "#d8dadd",
+    "opacity": 0.9,
+    "footprint": [
+      [126.9879, 37.551],
+      [126.9885, 37.551],
+      [126.9885, 37.55135],
+      [126.9879, 37.55135]
+    ]
+  },
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "vworldCameraHeightMeters": 120,
+    "pitchDegrees": -4,
+    "settleMs": 2500,
+    "roadViewpoints": {
+      "enabled": false,
+      "outputPath": "config/scenarios/namsan-road-viewpoints.generated.json"
+    },
+    "ring": {
+      "enabled": false,
+      "count": 0,
+      "radiusMeters": 220,
+      "labelPrefix": "namsan_ring"
+    },
+    "viewpoints": [
+      {
+        "id": "namsan_library_sowol_ro",
+        "lon": 126.98155,
+        "lat": 37.55325,
+        "headingDegrees": 111,
+        "streetViewPitchDegrees": 8,
+        "streetViewFov": 80,
+        "note": "Sowol-ro / Namsan Library side, looking southeast toward Namsan ridge and tower."
+      },
+      {
+        "id": "hoehyeon_station_south",
+        "lon": 126.97835,
+        "lat": 37.55865,
+        "headingDegrees": 134,
+        "streetViewPitchDegrees": 8,
+        "streetViewFov": 80,
+        "note": "Hoehyeon Station south side, looking southeast toward Namsan."
+      },
+      {
+        "id": "myeongdong_station_south",
+        "lon": 126.98625,
+        "lat": 37.56085,
+        "headingDegrees": 171,
+        "streetViewPitchDegrees": 8,
+        "streetViewFov": 80,
+        "note": "Myeongdong Station area, looking south toward Namsan."
+      },
+      {
+        "id": "chungmuro_to_namsan",
+        "lon": 126.99425,
+        "lat": 37.56105,
+        "headingDegrees": 206,
+        "streetViewPitchDegrees": 7,
+        "streetViewFov": 80,
+        "note": "Chungmuro side, looking southwest toward Namsan."
+      },
+      {
+        "id": "seoul_station_plaza",
+        "lon": 126.97235,
+        "lat": 37.55595,
+        "headingDegrees": 111,
+        "streetViewPitchDegrees": 7,
+        "streetViewFov": 80,
+        "note": "Seoul Station plaza side, looking east-southeast toward Namsan."
+      },
+      {
+        "id": "huam_ro_south_slope",
+        "lon": 126.97615,
+        "lat": 37.55055,
+        "headingDegrees": 86,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 80,
+        "note": "Huam-ro slope, looking east toward Namsan."
+      },
+      {
+        "id": "haebangchon_ro",
+        "lon": 126.98715,
+        "lat": 37.54365,
+        "headingDegrees": 6,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 80,
+        "note": "Haebangchon area, looking north toward Namsan."
+      },
+      {
+        "id": "noksapyeong_station_north",
+        "lon": 126.98755,
+        "lat": 37.53465,
+        "headingDegrees": 2,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 80,
+        "note": "Noksapyeong Station side, looking north toward Namsan."
+      },
+      {
+        "id": "itaewon_ro_northwest",
+        "lon": 126.99435,
+        "lat": 37.53435,
+        "headingDegrees": 344,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 80,
+        "note": "Itaewon-ro side, looking northwest toward Namsan."
+      },
+      {
+        "id": "hanganjin_station_northwest",
+        "lon": 127.00125,
+        "lat": 37.53985,
+        "headingDegrees": 318,
+        "streetViewPitchDegrees": 8,
+        "streetViewFov": 80,
+        "note": "Hangangjin Station side, looking northwest toward Namsan."
+      },
+      {
+        "id": "yaksu_station_west",
+        "lon": 127.01025,
+        "lat": 37.55455,
+        "headingDegrees": 259,
+        "streetViewPitchDegrees": 7,
+        "streetViewFov": 80,
+        "note": "Yaksu Station side, looking west toward Namsan."
+      },
+      {
+        "id": "jangchungdan_ro_west",
+        "lon": 127.00255,
+        "lat": 37.55925,
+        "headingDegrees": 235,
+        "streetViewPitchDegrees": 7,
+        "streetViewFov": 80,
+        "note": "Jangchungdan-ro side, looking southwest toward Namsan."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "targetMountainName": "Namsan / N Seoul Tower",
+    "targetVisibilityMetricKey": "namsan_visibility",
+    "criteria": [
+      "Namsan visibility",
+      "N Seoul Tower visibility",
+      "View corridor openness toward Namsan",
+      "Ridge obstruction risk",
+      "Sky visibility",
+      "Massive frontage risk",
+      "Pedestrian eye-level visual pressure",
+      "Presentation usefulness"
+    ]
+  }
+}

@@ -1,0 +1,724 @@
+{
+  "projectName": "Mia-dong 791-2882 half-cut 45m terrain-clamped simulation",
+  "site": {
+    "name": "Mia-dong 791-2882 half-cut target site north/east of Miyang ES",
+    "center": {
+      "lon": 127.01605,
+      "lat": 37.62225
+    }
+  },
+  "planning": {
+    "case": "Gangbuk-gu Mia-dong 791-2882 housing redevelopment",
+    "targetHouseholds": 2670,
+    "officialAreaSqm": 132188,
+    "simulationAssumptions": [
+      "Target boundary is cut down from the previous school-aligned version so Seoul Miyang Elementary School remains outside the redevelopment polygon.",
+      "The remaining target polygon follows the residential block north/east of Miyang Elementary School and south of Samyang Elementary School, based on the supplied reference image.",
+      "Samyang Sageori is treated as the main viewpoint, looking west-northwest across the target site toward Bukhansan.",
+      "Building footprints are schematic classroom massing, not official architectural drawings.",
+      "All virtual buildings are capped at 45m/15 floors in this corrected view simulation.",
+      "Building bases are sampled from the VWorld/Cesium terrain at each footprint centroid instead of using manual absolute base heights."
+    ],
+    "heightLimitMeters": 45,
+    "heightLimitAssumption": "All virtual buildings are capped at 45m/15 floors for this corrected simulation. Household allocation remains a planning-capacity placeholder, not a geometric height driver."
+  },
+  "proposalLabel": {
+    "enabled": false
+  },
+  "siteBoundary": {
+    "name": "Half-cut red target redevelopment boundary excluding Miyang ES",
+    "color": "#ef4444",
+    "opacity": 0.18,
+    "outlineColor": "#dc2626",
+    "heightMeters": 1,
+    "footprint": [
+      [
+        127.0141,
+        37.62168
+      ],
+      [
+        127.0179,
+        37.62145
+      ],
+      [
+        127.01828,
+        37.62178
+      ],
+      [
+        127.01795,
+        37.62238
+      ],
+      [
+        127.01725,
+        37.62292
+      ],
+      [
+        127.01635,
+        37.62318
+      ],
+      [
+        127.01445,
+        37.62295
+      ],
+      [
+        127.01385,
+        37.62238
+      ]
+    ]
+  },
+  "viewCorridors": [
+    {
+      "name": "Samyang Sageori to Bukhansan view fan",
+      "color": "#facc15",
+      "opacity": 0.22,
+      "outlineColor": "#ca8a04",
+      "heightMeters": 2,
+      "footprint": [
+        [
+          127.0206771,
+          37.6216554
+        ],
+        [
+          127.0203369,
+          37.6210266
+        ],
+        [
+          127.0048,
+          37.6216
+        ],
+        [
+          127.0045,
+          37.6248
+        ]
+      ]
+    },
+    {
+      "name": "Primary sightline through narrowed target site",
+      "color": "#38bdf8",
+      "opacity": 0.32,
+      "outlineColor": "#0369a1",
+      "heightMeters": 2,
+      "footprint": [
+        [
+          127.0204119,
+          37.6209438
+        ],
+        [
+          127.0206021,
+          37.6217382
+        ],
+        [
+          127.0048951,
+          37.6240972
+        ],
+        [
+          127.0047049,
+          37.6233028
+        ]
+      ]
+    }
+  ],
+  "viewAxes": [
+    {
+      "name": "Samyang Sageori - half-cut Miyang-excluded target - Bukhansan sightline",
+      "color": "#dc2626",
+      "coordinates": [
+        [
+          127.020507,
+          37.621341
+        ],
+        [
+          127.01605,
+          37.62225
+        ],
+        [
+          127.0048,
+          37.6237
+        ]
+      ]
+    }
+  ],
+  "referencePoints": [
+    {
+      "id": "samyang_sageori_viewpoint",
+      "name": "Samyang Sageori viewpoint",
+      "role": "reference_viewpoint",
+      "lon": 127.020507,
+      "lat": 37.621341
+    },
+    {
+      "id": "miyang_elementary_school",
+      "name": "서울미양초등학교",
+      "role": "school_reference",
+      "lon": 127.0136697,
+      "lat": 37.6209347
+    },
+    {
+      "id": "samyang_elementary_school",
+      "name": "서울삼양초등학교",
+      "role": "school_reference",
+      "lon": 127.016439,
+      "lat": 37.6236947
+    },
+    {
+      "id": "bukhansan_direction_target",
+      "name": "Bukhansan direction target",
+      "role": "mountain_target",
+      "lon": 127.0048,
+      "lat": 37.6237
+    }
+  ],
+  "proposedBuildings": [
+    {
+      "name": "MIA-H01 northwest 10F slab",
+      "role": "miyang-edge low-rise",
+      "floors": 10,
+      "households": 80,
+      "unitsPerFloor": 8,
+      "heightMeters": 30,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.014132,
+          37.6225034
+        ],
+        [
+          127.0147473,
+          37.6224279
+        ],
+        [
+          127.014768,
+          37.6225966
+        ],
+        [
+          127.0141527,
+          37.6226721
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H02 north 12F slab",
+      "role": "school-side low-rise",
+      "floors": 12,
+      "households": 96,
+      "unitsPerFloor": 8,
+      "heightMeters": 36,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.014922,
+          37.6226546
+        ],
+        [
+          127.0155573,
+          37.6225766
+        ],
+        [
+          127.015578,
+          37.6227454
+        ],
+        [
+          127.0149427,
+          37.6228234
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H03 north 12F slab",
+      "role": "school-side low-rise",
+      "floors": 12,
+      "households": 96,
+      "unitsPerFloor": 8,
+      "heightMeters": 36,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.015722,
+          37.6227046
+        ],
+        [
+          127.0163573,
+          37.6226266
+        ],
+        [
+          127.016378,
+          37.6227954
+        ],
+        [
+          127.0157427,
+          37.6228734
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H04 northeast 15F slab",
+      "role": "samyang-school-edge mid-rise",
+      "floors": 15,
+      "households": 150,
+      "unitsPerFloor": 10,
+      "heightMeters": 45,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0165121,
+          37.6226159
+        ],
+        [
+          127.0171672,
+          37.6225354
+        ],
+        [
+          127.0171879,
+          37.6227041
+        ],
+        [
+          127.0165328,
+          37.6227846
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H05 central 15F slab",
+      "role": "compressed 15-story core",
+      "floors": 15,
+      "households": 180,
+      "unitsPerFloor": 12,
+      "heightMeters": 45,
+      "color": "#d9dde2",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0142022,
+          37.6221071
+        ],
+        [
+          127.0148771,
+          37.6220242
+        ],
+        [
+          127.0148978,
+          37.6221929
+        ],
+        [
+          127.0142229,
+          37.6222758
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H06 central 15F slab",
+      "role": "compressed 15-story core",
+      "floors": 15,
+      "households": 180,
+      "unitsPerFloor": 12,
+      "heightMeters": 45,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0149522,
+          37.6221571
+        ],
+        [
+          127.0156271,
+          37.6220742
+        ],
+        [
+          127.0156478,
+          37.6222429
+        ],
+        [
+          127.0149729,
+          37.6223258
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H07 central 15F slab",
+      "role": "compressed 15-story core",
+      "floors": 15,
+      "households": 180,
+      "unitsPerFloor": 12,
+      "heightMeters": 45,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0157022,
+          37.6221571
+        ],
+        [
+          127.0163771,
+          37.6220742
+        ],
+        [
+          127.0163978,
+          37.6222429
+        ],
+        [
+          127.0157229,
+          37.6223258
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H08 central 15F slab",
+      "role": "compressed 15-story core",
+      "floors": 15,
+      "households": 180,
+      "unitsPerFloor": 12,
+      "heightMeters": 45,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0164522,
+          37.6221071
+        ],
+        [
+          127.0171271,
+          37.6220242
+        ],
+        [
+          127.0171478,
+          37.6221929
+        ],
+        [
+          127.0164729,
+          37.6222758
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H09 east 15F slab",
+      "role": "compressed 15-story core",
+      "floors": 15,
+      "households": 180,
+      "unitsPerFloor": 12,
+      "heightMeters": 45,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.017132,
+          37.6219734
+        ],
+        [
+          127.0177473,
+          37.6218979
+        ],
+        [
+          127.017768,
+          37.6220666
+        ],
+        [
+          127.0171527,
+          37.6221421
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H10 south 20F slab",
+      "role": "miyang-east high-density; capped-at-45m",
+      "floors": 15,
+      "households": 280,
+      "unitsPerFloor": 18.7,
+      "heightMeters": 45,
+      "color": "#d9dde2",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.014532,
+          37.6217834
+        ],
+        [
+          127.0151473,
+          37.6217079
+        ],
+        [
+          127.015168,
+          37.6218766
+        ],
+        [
+          127.0145527,
+          37.6219521
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H11 south 20F slab",
+      "role": "miyang-east high-density; capped-at-45m",
+      "floors": 15,
+      "households": 280,
+      "unitsPerFloor": 18.7,
+      "heightMeters": 45,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0153121,
+          37.6218059
+        ],
+        [
+          127.0159672,
+          37.6217254
+        ],
+        [
+          127.0159879,
+          37.6218941
+        ],
+        [
+          127.0153328,
+          37.6219746
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H12 southeast 25F tower",
+      "role": "station-side 25-story; capped-at-45m",
+      "floors": 15,
+      "households": 300,
+      "unitsPerFloor": 20,
+      "heightMeters": 45,
+      "color": "#dedede",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0161717,
+          37.6217385
+        ],
+        [
+          127.0167076,
+          37.6216727
+        ],
+        [
+          127.0167283,
+          37.6218415
+        ],
+        [
+          127.0161924,
+          37.6219073
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H13 east 25F tower",
+      "role": "station-side 25-story; capped-at-45m",
+      "floors": 15,
+      "households": 300,
+      "unitsPerFloor": 20,
+      "heightMeters": 45,
+      "color": "#cfd4da",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0169717,
+          37.6217585
+        ],
+        [
+          127.0175076,
+          37.6216927
+        ],
+        [
+          127.0175283,
+          37.6218615
+        ],
+        [
+          127.0169924,
+          37.6219273
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H14 infill 12F slab",
+      "role": "reduced-site infill",
+      "floors": 12,
+      "households": 96,
+      "unitsPerFloor": 8,
+      "heightMeters": 36,
+      "color": "#e7e5df",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0156816,
+          37.6224273
+        ],
+        [
+          127.0161977,
+          37.6223639
+        ],
+        [
+          127.0162184,
+          37.6225327
+        ],
+        [
+          127.0157023,
+          37.6225961
+        ]
+      ]
+    },
+    {
+      "name": "MIA-H15 slim 23F point tower",
+      "role": "reduced-site point tower; capped-at-45m",
+      "floors": 15,
+      "households": 92,
+      "unitsPerFloor": 6.1,
+      "heightMeters": 45,
+      "color": "#f2f2ef",
+      "opacity": 0.96,
+      "outlineColor": "#8f969e",
+      "footprint": [
+        [
+          127.0173673,
+          37.6223063
+        ],
+        [
+          127.0177271,
+          37.6222938
+        ],
+        [
+          127.0177327,
+          37.6224537
+        ],
+        [
+          127.0173729,
+          37.6224662
+        ]
+      ]
+    }
+  ],
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "defaultGroundHeightMeters": 95,
+    "vworldCameraHeightMeters": 170,
+    "pitchDegrees": -7,
+    "depthTestAgainstTerrain": false,
+    "showAnalysisOverlaysInCapture": false,
+    "showHudInCapture": false,
+    "hideMapUiInCapture": true,
+    "showProposalLabelInCapture": false,
+    "showSunInCapture": false,
+    "showMoonInCapture": false,
+    "waitForTileStable": false,
+    "settleMs": 15000,
+    "visibilitySettleMs": 1200,
+    "tileLoadTimeoutMs": 12000,
+    "tileStableFrames": 7,
+    "tileCheckIntervalMs": 250,
+    "postTileSettleMs": 1200,
+    "roadViewpoints": {
+      "enabled": false,
+      "outputPath": "config/scenarios/mia791-samyang-narrow-road-viewpoints.generated.json"
+    },
+    "ring": {
+      "enabled": false,
+      "count": 0,
+      "radiusMeters": 260,
+      "labelPrefix": "mia791_samyang_narrow_ring"
+    },
+    "viewpoints": [
+      {
+        "id": "corridor_axis_samyang_ro",
+        "metric": "view_corridor",
+        "metricLabel": "통경1",
+        "lon": 127.01895,
+        "lat": 37.62155,
+        "headingDegrees": 282,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 178,
+        "note": "통경축 검토 1: 삼양로 중간부에서 대상지를 관통해 북한산 능선이 얼마나 남는지 보는 축방향 조망."
+      },
+      {
+        "id": "corridor_near_east_edge",
+        "metric": "view_corridor",
+        "metricLabel": "통경2",
+        "lon": 127.020507,
+        "lat": 37.621341,
+        "headingDegrees": 280,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 185,
+        "note": "통경축 검토 2: 삼양사거리 추천 조망점에서 대상지와 북한산 능선의 축 관계를 확인."
+      },
+      {
+        "id": "sky_axis_samyang_ro_upper",
+        "metric": "sky_visibility",
+        "metricLabel": "천공1",
+        "lon": 127.01895,
+        "lat": 37.62155,
+        "headingDegrees": 282,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 178,
+        "note": "천공가시율 검토 1: 삼양로 중간부의 안정 아이레벨 프레임에서 하늘 픽셀과 상부 차폐 변화를 비교."
+      },
+      {
+        "id": "sky_samyang_sageori_upper",
+        "metric": "sky_visibility",
+        "metricLabel": "천공2",
+        "lon": 127.020507,
+        "lat": 37.621341,
+        "headingDegrees": 280,
+        "pitchDegrees": -7,
+        "vworldCameraHeightMeters": 185,
+        "note": "천공가시율 검토 2: 삼양사거리 추천 조망점의 안정 아이레벨 프레임에서 하늘 개방감과 고층부 실루엣을 확인."
+      },
+      {
+        "id": "facade_east_oblique_overview",
+        "metric": "long_facade_control",
+        "metricLabel": "입면1",
+        "lon": 127.0192,
+        "lat": 37.6222,
+        "headingDegrees": 268,
+        "pitchDegrees": -9,
+        "vworldCameraHeightMeters": 230,
+        "note": "장대한 입면 억제 검토 1: 대상지 동측에서 약간 높은 사선 조망으로 동별 분절과 연속 입면 길이를 확인."
+      },
+      {
+        "id": "facade_south_oblique_overview",
+        "metric": "long_facade_control",
+        "metricLabel": "입면2",
+        "lon": 127.016,
+        "lat": 37.62045,
+        "headingDegrees": 0,
+        "pitchDegrees": -9,
+        "vworldCameraHeightMeters": 230,
+        "note": "장대한 입면 억제 검토 2: 남측에서 약간 높은 조망으로 남측 고층부가 긴 벽처럼 이어지는지 확인."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "targetMountainName": "Bukhansan",
+    "targetVisibilityMetricKey": "bukhansan_visibility",
+    "criteria": [
+      "Samyang Sageori to Bukhansan view corridor openness",
+      "Target-site ridge obstruction risk",
+      "Mountain-side low-rise placement",
+      "Station-side high-density concentration",
+      "Terrain-conforming stepped massing",
+      "Massive frontage risk from pedestrian viewpoints",
+      "Baseline/proposal comparison of Bukhansan backdrop visibility"
+    ]
+  }
+}

@@ -53,14 +53,28 @@ function validateScenario(scenario, scenarioPath) {
   ) {
     errors.push("site.center.lon and site.center.lat are required.");
   }
-  if (!Array.isArray(scenario?.proposedBuilding?.footprint)) {
-    errors.push("proposedBuilding.footprint must be an array.");
+  const buildings =
+    Array.isArray(scenario?.proposedBuildings) && scenario.proposedBuildings.length
+      ? scenario.proposedBuildings
+      : scenario?.proposedBuilding
+        ? [scenario.proposedBuilding]
+        : [];
+
+  if (!buildings.length) {
+    errors.push("proposedBuildings or proposedBuilding is required.");
   }
-  if (scenario?.proposedBuilding?.footprint?.length < 3) {
-    errors.push("proposedBuilding.footprint needs at least 3 lon/lat points.");
-  }
-  if (!Number.isFinite(scenario?.proposedBuilding?.heightMeters)) {
-    errors.push("proposedBuilding.heightMeters is required.");
+
+  for (const [index, building] of buildings.entries()) {
+    const prefix = buildings.length > 1 ? `proposedBuildings[${index}]` : "proposedBuilding";
+    if (!Array.isArray(building?.footprint)) {
+      errors.push(`${prefix}.footprint must be an array.`);
+    }
+    if (building?.footprint?.length < 3) {
+      errors.push(`${prefix}.footprint needs at least 3 lon/lat points.`);
+    }
+    if (!Number.isFinite(building?.heightMeters)) {
+      errors.push(`${prefix}.heightMeters is required.`);
+    }
   }
 
   if (errors.length) {

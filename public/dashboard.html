@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Namsan View Dashboard</title>
+    <link rel="stylesheet" href="/dashboard.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Namsan View Pipeline</h1>
+          <p id="subtitle">Loading project status...</p>
+        </div>
+        <a class="viewer-link" href="/viewer" target="_blank" rel="noreferrer">VWorld Viewer</a>
+      </header>
+
+      <section class="panel status-grid" id="status-grid"></section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Pipeline</h2>
+          <button id="refresh-button" type="button">Refresh</button>
+        </div>
+        <div class="actions">
+          <button data-command="roads" type="button">Generate Roads</button>
+          <button data-command="capture-baseline" type="button">Capture Baseline</button>
+          <button data-command="analyze" type="button">Analyze</button>
+        </div>
+        <pre id="job-log">No jobs yet.</pre>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Latest Capture</h2>
+          <span id="capture-meta"></span>
+        </div>
+        <div id="capture-grid" class="capture-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Latest Analysis</h2>
+        </div>
+        <article id="analysis-report" class="report">No analysis report yet.</article>
+      </section>
+    </main>
+    <script type="module" src="/dashboard.js"></script>
+  </body>
+</html>

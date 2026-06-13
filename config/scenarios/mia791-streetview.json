@@ -1,0 +1,146 @@
+{
+  "projectName": "Mia-dong 791-2882 Bukhansan street-view feasibility scan",
+  "site": {
+    "name": "Mia-dong 791-2882 redevelopment approximate site",
+    "center": {
+      "lon": 127.0134605,
+      "lat": 37.6219447
+    }
+  },
+  "proposalLabel": {
+    "enabled": false
+  },
+  "proposedBuilding": {
+    "name": "Mia 791 redevelopment placeholder footprint",
+    "heightMeters": 45,
+    "color": "#d8dadd",
+    "opacity": 0.9,
+    "footprint": [
+      [127.0119, 37.6207],
+      [127.0151, 37.6208],
+      [127.0152, 37.6233],
+      [127.0117, 37.6232]
+    ]
+  },
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "vworldCameraHeightMeters": 120,
+    "pitchDegrees": -4,
+    "settleMs": 2500,
+    "roadViewpoints": {
+      "enabled": true,
+      "source": "overpass",
+      "outputPath": "config/scenarios/mia791-road-viewpoints.generated.json",
+      "radiusMeters": 850,
+      "sampleSpacingMeters": 45,
+      "minDistanceMeters": 120,
+      "maxDistanceMeters": 780,
+      "preferredDistanceMeters": 360,
+      "maxViewpoints": 8,
+      "cameraHeightMeters": 160,
+      "pitchDegrees": -6,
+      "includeHighwayTypes": [
+        "footway",
+        "pedestrian",
+        "steps",
+        "path",
+        "living_street",
+        "residential",
+        "service",
+        "unclassified",
+        "tertiary",
+        "secondary",
+        "primary"
+      ]
+    },
+    "ring": {
+      "enabled": false,
+      "count": 0,
+      "radiusMeters": 220,
+      "labelPrefix": "ring"
+    },
+    "viewpoints": [
+      {
+        "id": "mia_site_center_north",
+        "lon": 127.0134605,
+        "lat": 37.6219447,
+        "headingDegrees": 350,
+        "streetViewPitchDegrees": 4,
+        "note": "Approximate parcel center, looking north-northwest toward Bukhansan."
+      },
+      {
+        "id": "mia_solsam_station_north",
+        "lon": 127.013535,
+        "lat": 37.620266,
+        "headingDegrees": 350,
+        "streetViewPitchDegrees": 5,
+        "note": "Near Solsaem Station, looking toward Bukhansan and the redevelopment slope."
+      },
+      {
+        "id": "mia_samyang_sageori_west_north",
+        "lon": 127.020507,
+        "lat": 37.621341,
+        "headingDegrees": 300,
+        "streetViewPitchDegrees": 4,
+        "note": "Near Samyang Sageori Station, looking northwest toward the site and mountain."
+      },
+      {
+        "id": "mia_south_approach_north",
+        "lon": 127.0134,
+        "lat": 37.61935,
+        "headingDegrees": 355,
+        "streetViewPitchDegrees": 5,
+        "note": "South approach view looking uphill toward the redevelopment area."
+      },
+      {
+        "id": "mia_west_slope_northeast",
+        "lon": 127.01085,
+        "lat": 37.6221,
+        "headingDegrees": 25,
+        "streetViewPitchDegrees": 5,
+        "note": "West slope road view looking toward Bukhansan-side ridge and site."
+      },
+      {
+        "id": "mia_east_edge_northwest",
+        "lon": 127.0167,
+        "lat": 37.62225,
+        "headingDegrees": 315,
+        "streetViewPitchDegrees": 5,
+        "note": "East edge view looking northwest across the site."
+      },
+      {
+        "id": "mia_north_edge_bukhansan",
+        "lon": 127.01325,
+        "lat": 37.62445,
+        "headingDegrees": 345,
+        "streetViewPitchDegrees": 6,
+        "note": "North edge of the district, checking whether the mountain/ridge is visible."
+      },
+      {
+        "id": "mia_inside_lane_north",
+        "lon": 127.01225,
+        "lat": 37.62125,
+        "headingDegrees": 350,
+        "streetViewPitchDegrees": 5,
+        "note": "Interior low-rise lane view, useful for terrain-adaptive redevelopment reading."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "criteria": [
+      "Bukhansan visibility ratio proxy",
+      "View corridor openness toward Bukhansan",
+      "Ridge obstruction risk",
+      "Sky visibility",
+      "Massive frontage risk",
+      "Mountain-side low-rise placement relevance",
+      "Pedestrian pressure",
+      "Terrain conformity potential"
+    ]
+  }
+}

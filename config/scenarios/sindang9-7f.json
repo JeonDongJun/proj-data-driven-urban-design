@@ -1,0 +1,178 @@
+{
+  "projectName": "Sindang 9 redevelopment 7-story view impact scan",
+  "site": {
+    "name": "Sindang 9 redevelopment approximate site",
+    "center": {
+      "lon": 127.0065342,
+      "lat": 37.5501175
+    }
+  },
+  "proposalLabel": {
+    "enabled": false
+  },
+  "proposedBuilding": {
+    "name": "Sindang 9 7-story reference envelope",
+    "heightMeters": 28,
+    "baseHeightMeters": 90,
+    "color": "#d8dadd",
+    "opacity": 0.92,
+    "footprint": [
+      [127.00572, 37.54947],
+      [127.00734, 37.54953],
+      [127.00725, 37.55078],
+      [127.0056, 37.55072]
+    ]
+  },
+  "proposedBuildings": [
+    {
+      "name": "7F north slab",
+      "heightMeters": 28,
+      "baseHeightMeters": 90,
+      "color": "#f1f1ee",
+      "opacity": 0.95,
+      "outlineColor": "#a7adb5",
+      "footprint": [
+        [127.00585, 37.55034],
+        [127.00646, 37.55036],
+        [127.00643, 37.55066],
+        [127.00582, 37.55064]
+      ]
+    },
+    {
+      "name": "7F east slab",
+      "heightMeters": 28,
+      "baseHeightMeters": 90,
+      "color": "#d8dce1",
+      "opacity": 0.95,
+      "outlineColor": "#969da6",
+      "footprint": [
+        [127.00663, 37.55024],
+        [127.00713, 37.55026],
+        [127.0071, 37.55066],
+        [127.0066, 37.55064]
+      ]
+    },
+    {
+      "name": "7F south slab",
+      "heightMeters": 28,
+      "baseHeightMeters": 90,
+      "color": "#e5e2dc",
+      "opacity": 0.95,
+      "outlineColor": "#a0a6af",
+      "footprint": [
+        [127.00588, 37.54968],
+        [127.0065, 37.54971],
+        [127.00647, 37.55008],
+        [127.00585, 37.55005]
+      ]
+    },
+    {
+      "name": "7F west slab",
+      "heightMeters": 24,
+      "baseHeightMeters": 90,
+      "color": "#c9ced5",
+      "opacity": 0.95,
+      "outlineColor": "#8f96a0",
+      "footprint": [
+        [127.00663, 37.5497],
+        [127.00715, 37.54972],
+        [127.00712, 37.55005],
+        [127.0066, 37.55003]
+      ]
+    }
+  ],
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "vworldCameraHeightMeters": 80,
+    "pitchDegrees": -2,
+    "depthTestAgainstTerrain": false,
+    "settleMs": 2500,
+    "roadViewpoints": {
+      "enabled": true,
+      "source": "overpass",
+      "outputPath": "config/scenarios/sindang9-road-viewpoints.generated.json",
+      "radiusMeters": 900,
+      "sampleSpacingMeters": 45,
+      "minDistanceMeters": 160,
+      "maxDistanceMeters": 850,
+      "preferredDistanceMeters": 430,
+      "maxViewpoints": 8,
+      "cameraHeightMeters": 170,
+      "pitchDegrees": -7,
+      "includeHighwayTypes": [
+        "footway",
+        "pedestrian",
+        "steps",
+        "path",
+        "living_street",
+        "residential",
+        "service",
+        "unclassified",
+        "tertiary",
+        "secondary",
+        "primary"
+      ]
+    },
+    "ring": {
+      "enabled": false,
+      "count": 0,
+      "radiusMeters": 220,
+      "labelPrefix": "ring"
+    },
+    "viewpoints": [
+      {
+        "id": "sindang9_dasan_ro5gil_east",
+        "lon": 127.00876,
+        "lat": 37.55023,
+        "headingDegrees": 274,
+        "pitchDegrees": -4,
+        "vworldCameraHeightMeters": 140,
+        "note": "Manual east-side road viewpoint looking west toward the site and Namsan."
+      },
+      {
+        "id": "sindang9_dongho_ro17gil_south",
+        "lon": 127.00685,
+        "lat": 37.54855,
+        "headingDegrees": 315,
+        "pitchDegrees": -4,
+        "vworldCameraHeightMeters": 150,
+        "note": "Manual south-side road viewpoint looking northwest across the site."
+      },
+      {
+        "id": "sindang9_north_slope",
+        "lon": 127.00645,
+        "lat": 37.55205,
+        "headingDegrees": 245,
+        "pitchDegrees": -5,
+        "vworldCameraHeightMeters": 150,
+        "note": "Manual north-slope viewpoint looking southwest toward Namsan."
+      },
+      {
+        "id": "sindang9_west_edge",
+        "lon": 127.00442,
+        "lat": 37.55008,
+        "headingDegrees": 96,
+        "pitchDegrees": -4,
+        "vworldCameraHeightMeters": 140,
+        "note": "Manual west-edge viewpoint looking back across the redevelopment area."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "criteria": [
+      "Namsan skyline and ridgeline obstruction",
+      "SVF Sky View Factor proxy",
+      "MVR Mountain Visibility Ratio proxy",
+      "SDI Skyline Disruption Index proxy",
+      "D/H Ratio pedestrian pressure",
+      "Skyline Rhythm",
+      "Relative comparison against 15-story alternative",
+      "Feasibility risks and design mitigations"
+    ]
+  }
+}

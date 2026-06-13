@@ -1,0 +1,206 @@
+{
+  "projectName": "Namsan visible street-view focused scan",
+  "site": {
+    "name": "Namsan / N Seoul Tower visual target",
+    "center": {
+      "lon": 126.9882266,
+      "lat": 37.5511694
+    }
+  },
+  "proposalLabel": {
+    "enabled": false
+  },
+  "proposedBuilding": {
+    "name": "Street View validation placeholder",
+    "heightMeters": 45,
+    "color": "#d8dadd",
+    "opacity": 0.9,
+    "footprint": [
+      [126.9879, 37.551],
+      [126.9885, 37.551],
+      [126.9885, 37.55135],
+      [126.9879, 37.55135]
+    ]
+  },
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "eyeHeightMeters": 1.6,
+    "vworldCameraHeightMeters": 120,
+    "pitchDegrees": -4,
+    "settleMs": 2500,
+    "roadViewpoints": {
+      "enabled": false,
+      "outputPath": "config/scenarios/namsan-visible-road-viewpoints.generated.json"
+    },
+    "ring": {
+      "enabled": false,
+      "count": 0,
+      "radiusMeters": 220,
+      "labelPrefix": "namsan_visible_ring"
+    },
+    "viewpoints": [
+      {
+        "id": "baekbeom_square",
+        "lon": 126.9808,
+        "lat": 37.5537,
+        "headingDegrees": 113,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 75,
+        "note": "Baekbeom Square side, looking southeast toward Namsan."
+      },
+      {
+        "id": "namsan_cablecar_lower",
+        "lon": 126.9837,
+        "lat": 37.55643,
+        "headingDegrees": 146,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Namsan cable car lower station area, looking uphill toward Namsan."
+      },
+      {
+        "id": "namsan_yedang_park",
+        "lon": 126.9885,
+        "lat": 37.5581,
+        "headingDegrees": 182,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 75,
+        "note": "Namsan Yejang Park area, looking south toward Namsan."
+      },
+      {
+        "id": "toegye_ro_20gil",
+        "lon": 126.9855,
+        "lat": 37.5572,
+        "headingDegrees": 160,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 75,
+        "note": "Toegye-ro 20-gil side, looking southeast toward Namsan."
+      },
+      {
+        "id": "sowol_ro_hyatt",
+        "lon": 126.9978,
+        "lat": 37.54077,
+        "headingDegrees": 324,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Sowol-ro / Hyatt side, looking northwest toward Namsan."
+      },
+      {
+        "id": "grand_hyatt_seoul",
+        "lon": 126.9975,
+        "lat": 37.5397,
+        "headingDegrees": 327,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Grand Hyatt Seoul side, looking northwest toward Namsan."
+      },
+      {
+        "id": "gyeongnidan_gil",
+        "lon": 126.9899,
+        "lat": 37.5412,
+        "headingDegrees": 352,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Gyeongnidan-gil side, looking north toward Namsan."
+      },
+      {
+        "id": "haebangchon_high",
+        "lon": 126.9851,
+        "lat": 37.5448,
+        "headingDegrees": 21,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Higher Haebangchon street, looking northeast toward Namsan."
+      },
+      {
+        "id": "huam_market_hill",
+        "lon": 126.9785,
+        "lat": 37.5492,
+        "headingDegrees": 76,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Huam market hill side, looking east toward Namsan."
+      },
+      {
+        "id": "sowol_ro_west",
+        "lon": 126.98,
+        "lat": 37.5467,
+        "headingDegrees": 56,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "West Sowol-ro slope, looking northeast toward Namsan."
+      },
+      {
+        "id": "namsan_north_foothill",
+        "lon": 126.9913,
+        "lat": 37.5573,
+        "headingDegrees": 202,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 75,
+        "note": "North foothill area, looking southwest toward Namsan."
+      },
+      {
+        "id": "jangchung_gym_west",
+        "lon": 127.0063,
+        "lat": 37.558,
+        "headingDegrees": 245,
+        "streetViewPitchDegrees": 8,
+        "streetViewFov": 75,
+        "note": "Jangchung Gymnasium side, looking west-southwest toward Namsan."
+      },
+      {
+        "id": "namsan_park_east_entrance",
+        "lon": 127.001,
+        "lat": 37.5508,
+        "headingDegrees": 272,
+        "streetViewPitchDegrees": 9,
+        "streetViewFov": 75,
+        "note": "Namsan east entrance side, looking west toward Namsan."
+      },
+      {
+        "id": "namsan_park_west_entrance",
+        "lon": 126.979,
+        "lat": 37.5521,
+        "headingDegrees": 97,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Namsan west entrance side, looking east toward Namsan."
+      },
+      {
+        "id": "namdaemun_market_south",
+        "lon": 126.9772,
+        "lat": 37.558,
+        "headingDegrees": 128,
+        "streetViewPitchDegrees": 8,
+        "streetViewFov": 75,
+        "note": "Namdaemun market south side, looking southeast toward Namsan."
+      },
+      {
+        "id": "sowol_ro_mid",
+        "lon": 126.9909,
+        "lat": 37.5469,
+        "headingDegrees": 334,
+        "streetViewPitchDegrees": 10,
+        "streetViewFov": 75,
+        "note": "Mid Sowol-ro slope, looking northwest toward Namsan."
+      }
+    ]
+  },
+  "analysis": {
+    "language": "ko",
+    "targetMountainName": "Namsan / N Seoul Tower",
+    "targetVisibilityMetricKey": "namsan_visibility",
+    "criteria": [
+      "Namsan visibility",
+      "N Seoul Tower visibility",
+      "View corridor openness toward Namsan",
+      "Ridge obstruction risk",
+      "Sky visibility",
+      "Massive frontage risk",
+      "Pedestrian eye-level visual pressure",
+      "Presentation usefulness"
+    ]
+  }
+}
